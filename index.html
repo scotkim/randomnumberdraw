@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>송년회 랜덤 번호 추첨</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Year-End Lucky Draw</span>
+          <h1>워싱턴 스펜서빌</h1>
+          <h1>송년회 번호 추첨</h1>
+        </div>
+        <div class="stats">
+          <div class="stat-card">
+            <span>남은 사람</span>
+            <strong id="remainingCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>남은 티켓</span>
+            <strong id="remainingTickets">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>최근 번호</span>
+            <strong id="lastDrawn">-</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="controls">
+        <div class="control-card">
+          <h2>참가자 설정</h2>
+          <div class="control-row">
+            <label for="participantCount">총 인원</label>
+            <input id="participantCount" type="number" min="2" max="500" value="50" />
+            <button id="generateBtn" type="button">번호 생성</button>
+          </div>
+          <div class="control-row">
+            <label for="quickNumber">빠른 조정</label>
+            <input id="quickNumber" type="number" min="1" placeholder="번호" />
+            <input id="quickDelta" type="number" placeholder="+/-" />
+            <button id="quickApplyBtn" type="button">적용</button>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">낮은 점수 우대</span>
+              <span class="toggle-desc">점수가 낮을수록 뽑힐 확률이 높아집니다.</span>
+            </div>
+            <label class="switch">
+              <input id="lowScoreToggle" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <h3 class="subheading">팀 일괄 조정</h3>
+          <div class="control-row">
+            <label for="oddDelta">홀수팀</label>
+            <input id="oddDelta" type="number" placeholder="+/-" />
+            <button id="oddApplyBtn" type="button">적용</button>
+          </div>
+          <div class="control-row">
+            <label for="evenDelta">짝수팀</label>
+            <input id="evenDelta" type="number" placeholder="+/-" />
+            <button id="evenApplyBtn" type="button">적용</button>
+          </div>
+          <p class="hint">예: 번호 3에 +2를 적용하면 3이 추첨 풀에 2번 더 들어갑니다.</p>
+          <p class="hint">팀 일괄 조정은 남아 있는 팀 전체에 같은 값으로 적용됩니다.</p>
+          <p class="status" id="statusMessage"></p>
+        </div>
+
+        <div class="control-card draw-card">
+          <h2>추첨</h2>
+          <div class="draw-display" id="drawDisplay">
+            <span class="draw-label">DRAW</span>
+            <strong id="drawResult">-</strong>
+          </div>
+          <div class="draw-actions">
+            <button id="drawBtn" class="primary" type="button">뽑기</button>
+            <button id="undoBtn" class="ghost" type="button">되돌리기</button>
+            <button id="resetBtn" class="ghost" type="button">초기화</button>
+          </div>
+          <p class="hint">한 번 뽑힌 번호는 풀에서 제거됩니다.</p>
+        </div>
+      </section>
+
+      <section class="teams">
+        <div class="team">
+          <div class="team-header">
+            <h3>홀수 팀</h3>
+            <span id="oddCount">0명</span>
+          </div>
+          <div class="number-grid" id="oddList"></div>
+        </div>
+        <div class="team">
+          <div class="team-header">
+            <h3>짝수 팀</h3>
+            <span id="evenCount">0명</span>
+          </div>
+          <div class="number-grid" id="evenList"></div>
+        </div>
+      </section>
+
+      <section class="history">
+        <h2>추첨 기록</h2>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
